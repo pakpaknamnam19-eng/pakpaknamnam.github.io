@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>技術支援 | 賞罰善悪簿</title>
+<meta name="description" content="賞罰善悪簿 技術支援 / 技术支持 / Support">
+<meta name="color-scheme" content="light dark">
+
+<script>
+  /* ============================================================
+     如需更改，只需要修改以下四行（保留引號）
+     appName     App 名稱
+     developer   你在 Apple Developer Program 登記的姓名或公司名稱
+     email       用戶可以聯絡你的電郵地址
+     privacyURL  私隱政策網頁的網址
+     ============================================================ */
+  var SUPPORT = {
+    appName: "賞罰善悪簿",
+    developer: "LAW CHI SANG",
+    email: "pakpaknamnam19@gmail.com",
+    privacyURL: "https://pakpaknamnam19-eng.github.io/pakpaknamnam.github.io/index.html"
+  };
+</script>
+
+<style>
+  :root {
+    --bg: #fbfaf8;
+    --surface: #ffffff;
+    --tint: #f3effc;
+    --text: #1d1b22;
+    --muted: #5f5b6b;
+    --accent: #6d28d9;
+    --on-accent: #ffffff;
+    --rule: rgba(29, 27, 34, 0.12);
+    --font-body: -apple-system, BlinkMacSystemFont, "PingFang HK", "PingFang TC", "PingFang SC",
+      "Noto Sans TC", "Noto Sans SC", "Microsoft JhengHei", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    --font-display: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "PingFang HK", "PingFang TC",
+      "PingFang SC", "Noto Sans TC", "Noto Sans SC", "Microsoft JhengHei", "Microsoft YaHei", "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #15131a;
+      --surface: #1e1b25;
+      --tint: #241f30;
+      --text: #ece9f2;
+      --muted: #a9a4b8;
+      --accent: #c4b5fd;
+      --on-accent: #15131a;
+      --rule: rgba(236, 233, 242, 0.14);
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-underline-offset: 3px; overflow-wrap: anywhere; }
+  a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+  .skip {
+    position: absolute; left: 16px; top: -60px;
+    background: var(--surface); color: var(--text);
+    padding: 10px 14px; border-radius: 8px; border: 1px solid var(--rule);
+  }
+  .skip:focus { top: 12px; }
+
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+
+  header.top { padding: 40px 0 28px; border-bottom: 1px solid var(--rule); }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand img { width: 44px; height: 44px; border-radius: 10px; display: block; }
+  .brand .name { font-family: var(--font-display); font-weight: 700; font-size: 17px; letter-spacing: 0.02em; }
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 6vw, 44px);
+    line-height: 1.2;
+    font-weight: 800;
+    margin: 28px 0 0;
+    letter-spacing: 0.01em;
+  }
+  h1 span { display: block; }
+  h1 span + span { font-size: 0.55em; font-weight: 700; color: var(--muted); margin-top: 6px; }
+
+  nav.langs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+  .lang {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: 0 16px;
+    border: 1px solid var(--rule); border-radius: 999px;
+    background: transparent; color: var(--text);
+    font-size: 15px; font-weight: 600; text-decoration: none;
+  }
+  .lang:hover { border-color: var(--accent); color: var(--accent); }
+  .lang[aria-current="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+  main { padding: 8px 0 56px; }
+  .support { padding-top: 28px; }
+  .support + .support { margin-top: 56px; border-top: 1px solid var(--rule); }
+  .intro { font-size: 19px; line-height: 1.7; margin: 0 0 24px; }
+
+  .contact {
+    background: var(--tint);
+    border: 1px solid var(--rule);
+    border-radius: 16px;
+    padding: 24px;
+  }
+  h2 {
+    font-family: var(--font-display);
+    font-size: 24px; line-height: 1.35; font-weight: 800;
+    margin: 0 0 14px;
+  }
+  .contact dl { margin: 0 0 18px; display: grid; grid-template-columns: max-content 1fr; column-gap: 20px; row-gap: 6px; }
+  .contact dt { color: var(--muted); font-size: 15px; }
+  .contact dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+  .button {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 48px; padding: 0 24px;
+    background: var(--accent); color: var(--on-accent);
+    border-radius: 999px; font-weight: 700; text-decoration: none;
+  }
+  .button:hover { filter: brightness(1.08); }
+  .contact .tip { margin: 22px 0 6px; font-size: 15px; color: var(--muted); }
+  .contact ul { margin: 0 0 12px; padding-left: 20px; font-size: 15px; }
+  .contact .note { margin: 0; font-size: 15px; color: var(--muted); }
+
+  .faq { padding-top: 44px; }
+  h3 {
+    font-family: var(--font-display);
+    font-size: 15px; font-weight: 700; letter-spacing: 0.06em;
+    color: var(--accent);
+    margin: 28px 0 4px;
+  }
+  details { border-bottom: 1px solid var(--rule); }
+  summary {
+    list-style: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    min-height: 56px; padding: 12px 0;
+    font-weight: 600; line-height: 1.5;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: ""; flex: none; width: 10px; height: 10px; margin-right: 4px;
+    border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted);
+    transform: rotate(45deg) translate(-2px, -2px);
+  }
+  details[open] summary::after { transform: rotate(-135deg) translate(-2px, -2px); }
+  summary:hover { color: var(--accent); }
+  .answer { padding: 0 0 18px; color: var(--text); }
+  .answer p { margin: 0 0 10px; }
+  .answer ul, .answer ol { margin: 0 0 10px; padding-left: 24px; }
+  .answer li { margin-bottom: 4px; }
+  .answer > :last-child { margin-bottom: 0; }
+
+  .more { margin: 36px 0 0; display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 15px; }
+  .more a { display: inline-flex; align-items: center; min-height: 44px; }
+
+  footer { border-top: 1px solid var(--rule); padding: 24px 0 48px; color: var(--muted); font-size: 14px; }
+
+  /* 有 JavaScript 時只顯示所選語言；沒有 JavaScript 時三種語言全部顯示 */
+  .js [data-lang]:not(.on) { display: none; }
+  .js .support + .support { margin-top: 0; border-top: 0; }
+  .js h1 span.on { font-size: 1em; font-weight: 800; color: inherit; margin-top: 0; }
+
+  @media (max-width: 480px) {
+    body { font-size: 16px; }
+    .wrap { padding: 0 20px; }
+    header.top { padding-top: 28px; }
+    .intro { font-size: 17px; }
+    .contact { padding: 20px; }
+    h2 { font-size: 22px; }
+    .contact dl { grid-template-columns: 1fr; row-gap: 0; }
+    .contact dd { margin-bottom: 10px; }
+    .button { width: 100%; }
+  }
+  @media print {
+    nav.langs, .skip, .button { display: none; }
+    body { background: #fff; color: #000; font-size: 12pt; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwQDAwQEBAQFBQQFBwsHBwYGBw4KCggLEA4RERAOEA8SFBoWEhMYEw8QFh8XGBsbHR0dERYgIh8cIhocHRz/2wBDAQUFBQcGBw0HBw0cEhASHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBz/wAARCACgAKADASIAAhEBAxEB/8QAHQAAAgIDAQEBAAAAAAAAAAAABQYEBwIDCAEACf/EAFYQAAEDAwEEBgIMCAoGCwAAAAECAwQABREhBhIxQQcTIlFhcTKBFCNCUmKRk6GxwdHSCBU0cnSSlLIXJSYzNUVVotPhFiRTVoKjNkNEVGNlg4SVwuL/xAAcAQACAwEBAQEAAAAAAAAAAAAFBgIEBwMBCAD/xAA+EQABAwIEAgcFBAkFAQAAAAABAAIDBBEFEiExBkETIlFhcZHRFFKBobEyksHhFSMzQmKCstLwNXKDk6Lx/9oADAMBAAIRAxEAPwAahgk5wc0RiNqQoHGnMUUFvS7g4wrvrei3qbUApOM8PGtufUtIssTbC5rrhSIsMOhJGoNEHrGqVHISnLiNR4+FbbSyWXBkZQeIp/ttoCwhaO0k6gilLFMWNG7NdNGH0Aqm2sqqi20h1ORzptt1kJ03aZ5uyfVSN9COw5qNOB5ime12EdWhRTy10oHiXFkPRB4dujFDw+9ry1w2VR3OyK9mODcPEfRRS17OqahlZTqs/NVkv7Mh+WspQSSRwGaMObPdRHA6heEJwOyaX6rjdj4msjN+1FIeHMshe74Kjrzby0nqkjXio/VStIhqzwq47vYVEqUU5J1Jpac2bKiVqThH0014NxBC+EOzXQDEsIlEhACrdNtW4ToQkc6xdhhoYAp6mQUMpwAEpFLstsEndHrpop68z6jZAJqUQ6HdLS2COVaTHUaOqhlRzzrJNvONRRH2lrRqVXFOX8kBTFV3VuTEPdR9u2k8qltWrvTVWXFI2blWI8Lc7YJdagkkaUQZgHhimFi055USYtGMdmgNdxLFEN0eoeH3O5JV/F68Ds1RfSr0nIQp+xWF8EjKJMxs/GhB+lXqHfRbpo6YmyZGzezMgFAy3MntH0uRbbI5cirnwGmp56yT5VWixGeWPO7QHzTphfDMMbhNML22H4ldywnEggKGPGmqBCblIAwlSTSuwzTBagtpaShRSe8Uar2lzSWmxWUYfNZwDxcJiibNrSoKQMp7uYp2sEFUcBJGUHl3VBsE1SglLqAr4SdKObQXg2KzmVGR7c4sNheNUZBOfPTGaxvi3F56eNzZthz/AM5+S1LAcPilc0w7nki8wW+C0RNeSgp13BgqHnyHrqAzfuvG5Z7a4+OTqk5T+srCfiBpf2WOz9wZbm3G7RJE5RJLElzcSwc8NxXE/COad/x/ZY6MqucYpA0Dat76BWbtfNUAPklbE094v946A+ACbZYBA7IGFzh3EDy3KFri7SzCd+Y1FSfcpWo4/VwKHz7NeIcV+WdoUsoZQVrcWFpSkDvO9RCXt3BBLduivzXzoAEnHxDX6KXZ9jv+160m9Pi321J3hGRgrP8Aw8AfFWTVaSOkebRPdM7tzOsPF1wPK6sU4laQZssbe8C/wGpKx2Pv0jayDJVOR1ioxTh8pwVAj0Vd5599Rr7IbZ3kNpC1D4hTGmJGtUFEGA0GoyM6A5KjzKjzJpfnRQ5nNPfCsRgaDUPLku469sz3GnblBVfz2nZLhK9e4chQ9VvJ4ind23AnAFak2fJ9GtUZjMcTN7BIbsIe99zqk5u3HOiamtWYrIyKb2rQBjs1OatiU8qB4hxdHGDlKM0XDznfaCTX4Ue2QX5sxxLMWMguOuq4JSOJrfaUQb1AanW6SzKiOZ3XWjkZHEeBHcdax6W5rFo6Prs0vBk3FAgx2+a3FnGnkkKV6qrTZ/atGzHTKu3BYTa7+G2pDecJRJ6sbrgHAZVlJ8FeApPn4lnnjfLGdB81oWG8GxzUL6j95tz3EDLf46/KyuFm2hONK5h6dOnNMoydl9lJP+ratzbi0r+d5Ftsj3PIq58Bpqc+nrp9F1MrZbZOSRb9W5txaODI5Fts+871e64DTjzX5UxYBhU8wFdiItfVrT9T+A89duUVLHHo0LzFe7tZhNZbtNEsyIRwrvmFbUrI3nPmprtllaOMun9WkuLdW2yM5UfCjsPaJxJAbbSPFRzR2uiqXizCvn2hkpmEF4Vl2u3MsAYWT6qOrbjvx1MPtodZWMKQ4Mg1X1su0mQobzhweQ0phu8561bM3S4pOHY0ZbjeffY0PxkVk3E1C5oL6h11pGCVLZSGQNshk6x7Mpfktw7VKlyI4y8liQUNM+Clq0B+CMnwo/ZtjmHI7En8V2xpDqQtKXXnpCgCMjPojPqpK2AkNsbJ3QPvp6xSsDrFjeWeJPeSSSas38fotVutEdER+XIkRUqbQzg5wBWaYWaWWR7542hoFx1QdS6w2F/JOtY+pZ+qY8k3tuey552UgzrdZlCM/JhxVYB6ttPV6HhWtd7sTgwZ7R8nf8q+stnfdkSrnd2WjLk4CWSAoMoHAedGhCjDhGYHk2n7KYoaOplaHhrWjkC0kgX0vroSNbckJe6FjrEknmQRa/kl5yVs+5xmJPk9/lUYp2bWoBUsan/b/wD5ps9jMf7Br5MfZWSYzG+n2lriP+rH2Vdjp65n2JGD+Q/3Li50Dt2nz/JcKy/wgds2pUhtrZ2H1bbq0JV1aiSAogHj3Cox/CF26B0sEQf+gT9dUndZbybpPAfex7Jd06xXv1eNRDMf5SHvlFfbRo08zhZ2U+fqmBsOFjUMf/59Fep/CK2/GibHDHj7GJ+uocr8JLpAjoK3YFvZbz6S4R0/vVSCpsgH8oe+UV9tTIF0QUvxJ61qjSBgrJKi2ocDrVWbDmWzPia4c9DfvtqrdPDh8z+iaXMJvYktte2l7DYnS/JWjb+k6Rt3OF42mmtqft4WhqO231bTRB4JRk9pQ3Tkk578DFVtt5eV3J2VKcJ315Vx4ZOgoPMsk2I918RwnIwHWCFJcHLeHOhL4ky23UvvI0QpfZSdSkZxqdOFRp6BglDqcjIDfTkmZuNtoqH2SpiLHhuUaaHvHjufqhZFZpT4V6jC0JUPdAGtyUVp9TKALhKUENyvENhSgCcAnj3Vk9HXHdU24MKTWxtlTi0oSO0ogCi1+YCBHXjtHKfOl+aqtKGdqPQ0OanfL7tvmutGARR61xnJDgSgE95PAVDgwd8guaJ7uZppg7jCBwQ2njWiVtRkaQ3Ur5Qoocxu7QJpscNuKlKlEKXzUeArbtvcmhslcWnFlLUhKWN4Y4qI114DANBo89T6glOUtDl3+dROkq2LvewUtlLvVttvsOu8e22HAFJBHMhVZXxVSv8AZpJpTrY/BaRw1UMdUxxM2uPjqsLVtus7Oyk7LbMvToTBw7PStLKFEYyEqVgrPjVnWZDiJuxiXkFDwtZK0k5KSUZIzz40kbHMJR0dz8JCUhZSlIGAAMaCrDYTjaDZwe9tx/drIsG1dbvj8f2n5LQ63KC4Ae/8er+aba+r6oFyurFr9j9ecJecDec+iCcZPhkitEmkZC3PIbD10S0xrnnK0XKn18PTT5ivjp514k9tPmKmvF+SV1P8a3A5/wC0u/vqqCV1Kuxxdbh+ku/vqqCSaJo4EQYtj0yA/Lj+2exj7a2BqlJGd7xHH4qFrXVm7H2tVrty1vDD0khRQfcpA0B+M/HVe3uMiLdZrLP8226Qkdw7vqofS1omnkiGoGx+vzR/E8GdR0cFU4WLtCO/cH4jccisLWspmtAEgKJyAeOlQFnVxPgofMal238uY/OqIoYkqT8Mj56tNFpz4D6lUHkuoGXOz3fRqHxE70Vg96B9FS0ozWi2o3oUf8wUcs8YPy07wylI3jR+rqQ2PMeQRzDKQzZGjnZTLTay0Q86PbCOyPej7ag3x8SJQaR6DI3c96uf2U2ttajFJC2lJcUlQ7YUQc9+aW6efpZXSP3CbMQpxT07YIxod/hb/Pgu4o4SgbyqlthclQyMJHAVojRlOKGdaYrfbySNK1SrqGRAuO6+K6SF8xDRst1uhns6VM2xa6rYe5A+6LQ/5qKN2+CEpBIpf6V74Nm9lojpbLiX5rTXVIGVOHBUlKfHeA+Kso4txjpKd8LdbrTuGMMMdRG88iFK2cjzIewTrDsNbYcUpe+6tKMA4xpqeXcKfIriX79YHEZ3VWzeAPHBAqno0Haq/wCyD10k7SKtzRUQ3BhsJUlH5yye0fV66uGEyI1+skfeKuptYRvHicADNZrgoGb+aL+onwTvWi2Yk69fbwHatl424i2S4qgyozzbmN5tbh3UOp98k689O8UCvVw/H0V5wBI0SlKEq3sDPfTJtlb4Vw2flmY1v9QkuNKGikL4Ag/Me8VQV72nEJ9MaCoBMc5dIOjh7j8Hl51PiqSsE3sxkzMdqBYC3jYa935KOFU8UzRIwWcN+xW7/CRFtMZpq47inkJCVFtzKlkaZ3QOJp1t8tc2NGkLjuxlOgK6l4ALRrwIHA+FVJ0Zx7XeL0q4KaDjjTPWMJVwbWFYUce+GRg+urgCu2nzFH+HZqqem6apkzX0AsNLaam26o4nFFDJ0cbbHmfQL8kbsrN1uGf+8vfvqpgtOzLgRapLjZX1r4U4nGdxGOzkefHzFL9wKTfJgX6Hsxze8usOavnZ+wu3dqUpgZUwElKffZP2CjON4gaSNtjYG9/p+Kc+F8Pp6gST1B0Zlt4k7/K3xK1Ks6mbEZpRlbjiQD71GePrOKrWbse8IV0UXUvSXnOubOMHQk4PickfFXTdrsS02ZmPMaSVbhSpB1GM8D6qrjanZ02RQXn2tx5SWwTrugAg/OR6qTMMxlzZXMB1J87f/E43pcUeYKjUjNbXtFvpsudLef8AX4/54rQ92Z7g/wDFP01M6xCr4tbWOrMlRT5bxxUKb2bg/wCDp+mtHa68t+1v4rNJWZKItve0hHy/JeWJnrYrKTwG9n1E0csJCJpSrTfSQPPjQzZ89VHCiMgOuJP6xotJjGOpD7RwknI8DXaqmzXiPMaJ5wiHLTQzt5AE+FgmZtsrOE43uQ76EXW0iQpTzad18ekn33+dFILvXIZeT7og47jRi6Qt1svJGFJ4+IpYNQ6GUBOD4WTx2K6wgQsEaU1W+DjGlaYEDhkUxxo4SkaU5Y/jQYDYr5AwbCtiQs2GQkDSk7pcjsPbKMrdaStxicwtonihWSMj/hJHrp4UrdTSF0orU/s/HYQFKW5OZASkZJPaPCscxHETPIblaLh0AZIwDtC9s6wOjVA5lZ+mrDCv5WwU+9t5+mq7Yt863bDNMSG2G0oBUT1hWrmcYSMfPT808HdsIigCAbYFAHlkivcD+0b+9F9XFWKyxzEfx/gjV5tjd6tz0F155lt7G8tkgKwDnAJBxnFRbRs3aLBDVEt1vYYZWMLG7vKc/OUclXroqVViafzHHn6TKM1rX52QIPeG5AdOxL1t2KtFmvKrnbWVRHFpUlxhpWGV557vI+WB4UxJPaT5isCa+Qe2nzFRjjZFcRi19dO1Se90mrzdfkldv6VuH6S7++qrT6L+liLs4+mPegvqFJDankje0HAkd4+cVVl1H8a3D9Jd/fVUMgYq9X4fDXwmGcafMI7R10tISYzoRYjkf85LttXSfsOi3+yztPbOpxndDuV+W56WfDFc8dKXS21tTJVHs6HEREAtpeWN0kHiQO8/MKqdWhrBVBMN4TpKGXpsxeRte1h5BWW4xPGHCPQnS/MeHZ479llsiHdlMY5LT9NfXTs3CV3hwmsGDiQ0fhj6ayvQKbnKHwvqpiP7ceB+oXIf6e49j2/NrvREtnWC7FfA9zJdHz5+ujM/HVIYTqRgmoeyI3o08Y4SlfOlJo2zanZLqiRhBPpd/lVGeYCYl50C1DBIS/DYsg1LQPJTtlohdZayOyFk+oU1T2wqI8DzSRWuHGYtMNO+oNjQeJPcO81suKjuIRgjOppWqJ+nqMw2umCJobljHJdtxo4QBUzeCBUfrAkcajvydONCMXxd07jqvnqloxGAAFskSd0HWqp6Vdp5NndsTMVvr5Mp9zqmd7CVKCRqo+9AJJp/kSM51qv+kFDTpsy1ISXkSF7iyNUgtnIB8cD4qWWvD5LvFxr9EdpIcrwV6/sjebrstGn3Xay5l98gdRD3WmGwSdACCT5nFW3MmxbRtc0uS51TKYKWUqIJ1zpn4qWHR/JS2NDvRVoSmGpCXGnmkONqyClacg0z8PRSVTJOjcAWlhGmmgdppZUK6YNIzi4OYaaaaL1DyHW0uNqStChkKScgiviaUYiLps9JmRoltem29S99k9YBuZGo1+L1VM/HV5x/0de+WTTRHiQy2mY4OG4DXEadhDbEcx3Ia6lN+oQR4gfK6YCa9Se2nzFLpvV5/wB3Hvlk18m9XnKf5OvcRp1yal+kofdd9x/9q89mf2j7zfVfltdji63D9Jd/fVUInNMV0iWZVznFd1eSoyHSR7GOh3zpUMwrL/a7v7MaYPa2djvuu9EdGEzW+0z/ALGf3IQeA761qOlGDDswP9LPfsxrxqPZWnULXcHXEJIJQWCArwr8atttnfdPopNwiYkAvYP+Rn9yiRrVIcSiQrcaYyCFuq3QdeVR70pDlykKQpKkkggpORwFe3Ocu4ylurPYBIQnklPKoCq9iY8uEkh1tt2Xso1dRTsidSUwJGYHMTvYEaC2g17SU4bBo643NB4B9CvUWx9lWC24xDS5JeOGY6Csgc+4D10g9HX5Tdk/BYX/AHVD6qZdp1KTbEgcFOAHy1NAcQZ0tUYybA2+gWpcOSWwWNw3sf6ivLBPdv20rbkkjCEqWhvknA0ApruTR6xJ5Yqr7ZOdtk1mUwQHGlZGeB7wfA1aluusPaKMSydx5IytpXpJ8fEeNDsThdDI2Rg6gFvBXKSfKesuw3JNQn5NR3JGaGT7ixBjPSpT7bEZlBccdcUEpQkcSSeArOQHSusFlMcIGqkTZ7MRh6RIeQzHZSVuOuKCUoSBkkk8AKoQ9MUHbfaS5LjIUnZqwoCkPBPtst1ZKcgH0QcYSD4k9wqjpo6a5G3khy0WhbjGzbStfcrmKHBShyT3J9Z1wAr9HSy/A2ht7a8SX223EDPHdDifmKxWlwcE+xYRLXVw/WkCzfdBcLk/xWv4eO0WT3mDWbfkuk4HTftVtVCP+j+zdvctkd0tNFRKsqR8NSxvY7wMZqxz007aOKKjs+kEnJAZbwP+bVTfguXOynZGTs9c5CIV6gvqWWn3upLjSjkKTkgKwokHmNO+rX24vls2QsDlyhoZuj6VhKYrc4hSuJJyCeABPCqjKU0jnNpuqD2c7bLi2NlQ9sWS7jsO8+KzHTHtp/u+n5Fv/Frw9Me2ef6BR8k1/i1VJ/CCUka7DujzuCvu1aHRxtfbNubE7cpLMS0vNyFMGM9NyoYAIVqRxz3cq7E1Pv8AzVqrwaSjZ0tRBlG3L8Ctp6Y9suVhT8k1/i15/DHtkCCLEjQ5/mm/8WmzdsoGDcoGP0xP3q+3bEeNzh+qcn71eZqj3vqhtqf3FwTM6I+kWVLkvfiy34ddW5rJRzUT77xrT/A30i/2Zbf2pH3q733tnfdXWNkf+YI+/Xpd2cA/peP6rgj79EhilX2DyPquXRw9/muBj0NdIn9mW7P6Wj71ffwNdIh/qy2/tSPtrvnrtnR/W8bHjcG/vV4qRs6P62i//IN/fr9+lazsHkfVe9HD3+a4GPQ30h87Zbv2tH21oldEu3cCK9KlW62Nx2EKccWqWjCUgZJ9Lwrvwytnx/W0Q/8Av2/v1VX4QlytzHRXeE22ew4++4wyoNzELPVqcG92Qs5GgHDnUmYpVucGkDXuPqpx08L3Btzr3rmPo6gTA3Lucstj2alCWkI5JRkcOXdjwpsvkYO2iTve4G+D4ihWxC/4hjIPpIW4k/rn7az2gvKX0ew453kZ9sWOB8BXCUyTVWbv+i2TDYIqTDo4WbW59p1PzKXI7Be6xHMJ3hUi3y3rfJbfZUUuNnIP1eVSraxupW6r3XZFaZDW5IcAGmauueHksOyl0NmNcu3rhco9uiPy5j7ceKwguOvOK3UoSOJJrjbpj6ZZO38pdrtinI+zbK8hJ7KpahwWsch3J5cTrww6X+l+V0gy1W+AXI+zrC8oaOipKhwWv6k8uPHhVqUVf4Q4QZhrRXVwvLyHu9/+76eKyiV5kORmywCDWyJOlWma3LirLb7Z0P0g+FbG2lLUEpHGt0pkdYNOIp0nmZKDE8XBGoU20TizOOSd4fTHuRktz9mbXOUngp5pKsfGkn5zU63dIjO01xaiR9m7ZbVIbdWXozSErI3CMZCRp2qrFUcd1SrTPeskpySw2lTqmlNp3uCc41xz4Up1HDNA1jn07CH626xtfzVyikkhqY5JT1QQToNgVZrklBkFguJ67d3+rzru9+KEs9IcfZSbcITuzdtualuhzrpTSFKGUDsjKTpVfJclmZ7N69fsre3usJ1zUqYp25yXZjraUqUE72OGQMfPVdvD0WbJUnMwjkba6fJHsUxl2J03RsYWuDrjndtj5HtVgjpojcth7F8g39ys09NLIII2Hsehz/MtD/6VWyI+eVSERQeVRl4cwtv7h+871QWKlmfz+Q9FCcnzHXVrTbYKQpRIG4nTJ4ejXokzzwgQP1Efdo+3bAyx1zo0Poo76yiWxcpzHAcyBwqTm04BIGgRlmHVOgMhufD0QVlNzfBKIFvwO9Cfu1uEK7kfkNt/VT92rDt1hBaKiN1pAyTWJhAqJCN1PIUO9qjc4hrRojUeBHKM8rr/AA9FX3sC8Z/Ird+qn7tfCFeW8KES2pI4K3U6f3asREEHlQiYnrHilI7CDgePjXRkrXG2UL8/BGsF+kd5j0UW3LkxbamIp8rcUpTjq0+6Uo5I8qKxLUpQC3cpTxCeZqXZLUFJ9kODIz2Qe/vphagKfUeSRqTVOoqmsJa1GaalEbGh2wGiEJZCG1Oq0bQMDuoYxHVOkLUBgE5J7hTDfI6kRQhA7I1IHdUWyskJdO72TjXxri2WzC8Ky5oc4DkqiQ2anxreXEha8hHIczWcOL1riUkac6MlnhgaVolbXZeqFnWG4SHjO8aIaWUMIUQnAHz1EShTq8nUk0afilxlSQNeI8agsI3HUkjgdaGx1NwXc0SqKOz2stZq0SIvVObmOAGT31q6gd1MjsASW8ge2AaHv8KHpik8qg2u6uqnPhWV+g0Oygsxd9YTjGTii062kRUdWjsIOSB9NEWrUVsMOBPtmgPiKYY0I7qlY4YoVVYl1g4ckUpcKaGOa4bqu0R9eFErbCDrwyNE6mmK9WRDSEymkBIJwtI4Z76jWhkCVuEekCBXN9d0sRc1TgoGxShrl5dYCkojkjsnPx1Js0dPaQfS4+dN34sRLhoS4jKSAfEGgkm1rt7ycElJ1SqhLK0SM6InVFRG0S5wmG1sIcaXHUMb4OPirSLQpL60LTo2N4+PdRrZyGqYWH93AA3lHx4UefggEnGpGKX5awxSuaFzkqxHIWhVstkobcVjtbpNLJZ1zirKuFq9jqPZ7CuH2UnTICorxSR2T6J7xRijqg8aKwXNlaCEUtaUqhMbvJOPXTLAib8cEDUk5pWsOetWyeBG8POnqxI9u6k+isZHnVKvdkBI8VwqXlrPBDpdoW4gKQjKk8u8UOTEKeyU4I5YqykQAE8KjzLO3ISd5OF8ljiKER4nbquVCPErdVy//9k=" alt="" width="44" height="44">
+      <span class="name" lang="zh-Hant" data-fill="appName">賞罰善悪簿</span>
+    </div>
+    <h1><span lang="zh-Hant" data-lang="zh-hant">技術支援</span><span lang="zh-Hans" data-lang="zh-hans">技术支持</span><span lang="en" data-lang="en">Support</span></h1>
+    <nav class="langs" aria-label="Language"><a class="lang" href="#zh-hant" lang="zh-Hant" data-set="zh-hant">繁體中文</a><a class="lang" href="#zh-hans" lang="zh-Hans" data-set="zh-hans">简体中文</a><a class="lang" href="#en" lang="en" data-set="en">English</a></nav>
+  </header>
+
+  <main id="content">
+<article class="support" id="zh-hant" lang="zh-Hant" data-lang="zh-hant">
+<p class="intro">使用「<span data-fill="appName">賞罰善悪簿</span>」時遇到問題，或有任何意見和建議，歡迎與我們聯絡。</p>
+<section class="contact" aria-labelledby="contact-zh-hant">
+<h2 id="contact-zh-hant">聯絡我們</h2>
+<dl><dt>電郵</dt><dd><a data-mail="text" href="mailto:pakpaknamnam19@gmail.com">pakpaknamnam19@gmail.com</a></dd><dt>開發者</dt><dd data-fill="developer">LAW CHI SANG</dd></dl>
+<a class="button" data-mail="button" href="mailto:pakpaknamnam19@gmail.com">發送電郵</a>
+<p class="tip">來信時請盡量提供以下資料，方便我們跟進：</p><ul><li>裝置型號及 iOS 版本</li><li>App 版本（在 App 內的「設定 &gt; 關於 &gt; 版本」查看）</li><li>問題的描述，如有截圖更佳</li></ul>
+<p class="note">你的記錄只儲存在你自己的裝置內，我們無法查看，請在電郵中說明你遇到的情況。</p>
+</section>
+<section class="faq" aria-labelledby="faq-zh-hant">
+<h2 id="faq-zh-hant">常見問題</h2>
+<h3>開始使用</h3>
+<details><summary>如何新增人物？</summary><div class="answer"><p>在主頁、「好人」或「壞人」頁點右上角的新增人物按鈕，輸入姓名和關係，選擇頭像、群組和初始分數，然後點「儲存」。</p><p>頭像可以選用預設的卡通頭像（5 男 5 女），也可以使用自己的相片。</p></div></details>
+<details><summary>如何記錄事件？</summary><div class="answer"><p>點「+」按鈕，選擇人物，輸入主題、日期和發生的事情，再選擇「好事（加分）」或「壞事（減分）」並設定分數，然後點「儲存」。</p><p>每件事件最多可加入 10 個相片或影片。</p></div></details>
+<details><summary>分數如何計算？</summary><div class="answer"><p>每名人物由初始分數開始，每件事件按次序加分或減分。分數最高 100 分，最低 -100 分，到達上限或下限後不會再增加或減少。</p><p>分數為 0 或以上的人物列入「好人」，低於 0 的列入「壞人」。</p></div></details>
+<details><summary>為甚麼不能更改初始分數？</summary><div class="answer"><p>初始分數只可以在新增人物時設定，儲存後無法更改，這是本 App 的設計。</p><p>如果設定錯了，可以刪除該人物後重新新增。請注意，刪除人物會同時刪除其所有事件、相片和影片。</p></div></details>
+<details><summary>如何編輯或刪除人物和事件？</summary><div class="answer"><p>進入人物頁或事件頁，點右上角的「⋯」按鈕，選擇編輯或刪除。在「好人」或「壞人」頁長按人物，也可以編輯或刪除。</p><p>刪除後無法復原。</p></div></details>
+<details><summary>如何使用群組和更改排列方式？</summary><div class="answer"><p>在「設定 &gt; 群組管理」可以新增群組、更改名稱和顏色，或刪除群組。刪除群組不會刪除人物，相關人物會變成「未分組」。</p><p>在「好人」或「壞人」頁點左上角的排列按鈕，可選擇「分數：高至低」、「分數：低至高」或「按群組」。</p></div></details>
+<details><summary>如何更改風格和語言？</summary><div class="answer"><p>在「設定」頁可以選擇風格（一般、西式、中式）和語言（跟隨系統、繁體中文、简体中文、English）。</p></div></details>
+<h3>訂閱</h3>
+<details><summary>免費版和無限版有甚麼分別？</summary><div class="answer"><p>免費版最多可加入 4 名人物，每名人物最多 10 件事件。訂閱無限版後，人物和事件數量不限。相片、影片、群組和風格等其他功能，兩者相同。</p><p>無限版設有月費、3 個月和年費計劃，價錢以 App 內訂閱頁顯示的為準。</p></div></details>
+<details><summary>如何訂閱？</summary><div class="answer"><p>點主頁上方的「訂閱」按鈕，或前往「設定 &gt; 訂閱」，選擇計劃後點「立即訂閱」。</p><p>付款由 Apple 的 App Store 處理。訂閱會自動續期，直至你取消為止。</p></div></details>
+<details><summary>如何取消或更改訂閱？</summary><div class="answer"><p>在 App 內：前往「設定」，點「管理或更改訂閱」。</p><p>在 iPhone 上：</p><ol><li>開啟「設定」，點一下你的姓名。</li><li>點一下「訂閱項目」。</li><li>點一下本 App 的訂閱。</li><li>點一下「取消訂閱」。</li></ol><p>詳情請參閱 <a href="https://support.apple.com/zh-hk/118428" target="_blank" rel="noopener noreferrer">Apple 的取消訂閱說明</a>。</p></div></details>
+<details><summary>取消訂閱後，我的記錄會消失嗎？</summary><div class="answer"><p>不會。已加入的人物和事件會保留，你可以繼續查看。</p><p>不過，如果人物或事件數量已達到免費版上限，就要重新訂閱才可以再新增。</p></div></details>
+<details><summary>換了手機或重新安裝 App 後，如何恢復訂閱？</summary><div class="answer"><p>用購買時的同一個 Apple 帳戶登入，然後在 App 內前往「設定」，點「恢復購買」。</p><p>請注意，恢復購買只會恢復訂閱資格，不會恢復人物和事件記錄。</p></div></details>
+<details><summary>已經付款，但 App 仍然顯示免費版？</summary><div class="answer"><p>請依次嘗試：</p><ul><li>確認裝置已連接互聯網</li><li>確認登入的 Apple 帳戶與購買時相同</li><li>在「設定」點「恢復購買」</li><li>關閉並重新開啟 App</li></ul><p>如果問題仍然存在，請電郵聯絡我們。</p></div></details>
+<details><summary>如何申請退款？</summary><div class="answer"><p>所有付款均由 Apple 處理，我們無法代為退款。你可以登入 <a href="https://reportaproblem.apple.com/" target="_blank" rel="noopener noreferrer">reportaproblem.apple.com</a> 向 Apple 申請退款。</p><p>詳情請參閱 <a href="https://support.apple.com/zh-hk/118223" target="_blank" rel="noopener noreferrer">Apple 的退款說明</a>。</p></div></details>
+<h3>資料與私隱</h3>
+<details><summary>我的資料儲存在哪裡？</summary><div class="answer"><p>所有人物、事件、相片和影片只會儲存在你的裝置內，不會上載給我們，我們也無法查看或取回。</p><p>詳情請參閱<a href="https://pakpaknamnam19-eng.github.io/pakpaknamnam.github.io/index.html" data-privacy target="_blank" rel="noopener noreferrer">私隱政策</a>。</p></div></details>
+<details><summary>換手機時可以轉移資料嗎？</summary><div class="answer"><p>本 App 沒有匯出或雲端同步功能。</p><p>如果你用 iCloud 或電腦備份整部 iPhone，本 App 的資料可能會包含在備份內，並在還原備份到新手機時一併還原。</p></div></details>
+<details><summary>刪除 App 後，資料還在嗎？</summary><div class="answer"><p>不在。從裝置刪除 App 會同時移除 App 內的所有資料，我們無法替你復原。</p></div></details>
+<details><summary>如何清除所有資料？</summary><div class="answer"><p>前往「設定 &gt; 資料」，點「清除所有資料」。此操作無法復原。</p></div></details>
+<h3>疑難排解</h3>
+<details><summary>未能加入相片或影片？</summary><div class="answer"><p>請確認裝置有足夠的儲存空間。如果相片或影片儲存在 iCloud，請先連接互聯網，待下載完成後再試一次。</p><p>每件事件最多可加入 10 個相片或影片。</p></div></details>
+<details><summary>App 無法開啟或運作不正常？</summary><div class="answer"><p>請先關閉並重新開啟 App，然後重新啟動 iPhone，並在 App Store 檢查有沒有更新版本。</p><p>請不要為了解決問題而刪除 App，因為這會一併刪除所有記錄。如果問題仍然存在，請電郵聯絡我們。</p></div></details>
+<details><summary>本 App 支援甚麼裝置？</summary><div class="answer"><p>iPhone，需要 iOS 17.0 或以上版本。</p></div></details>
+</section>
+<p class="more"><a href="https://pakpaknamnam19-eng.github.io/pakpaknamnam.github.io/index.html" data-privacy target="_blank" rel="noopener noreferrer">私隱政策</a><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">使用條款</a></p>
+</article>
+
+<article class="support" id="zh-hans" lang="zh-Hans" data-lang="zh-hans">
+<p class="intro">使用“<span data-fill="appName">賞罰善悪簿</span>”时遇到问题，或有任何意见和建议，欢迎与我们联系。</p>
+<section class="contact" aria-labelledby="contact-zh-hans">
+<h2 id="contact-zh-hans">联系我们</h2>
+<dl><dt>电子邮件</dt><dd><a data-mail="text" href="mailto:pakpaknamnam19@gmail.com">pakpaknamnam19@gmail.com</a></dd><dt>开发者</dt><dd data-fill="developer">LAW CHI SANG</dd></dl>
+<a class="button" data-mail="button" href="mailto:pakpaknamnam19@gmail.com">发送邮件</a>
+<p class="tip">来信时请尽量提供以下信息，方便我们跟进：</p><ul><li>设备型号及 iOS 版本</li><li>App 版本（在 App 内的“设定 &gt; 关于 &gt; 版本”查看）</li><li>问题的描述，如有截图更好</li></ul>
+<p class="note">你的记录只保存在你自己的设备上，我们无法查看，请在邮件中说明你遇到的情况。</p>
+</section>
+<section class="faq" aria-labelledby="faq-zh-hans">
+<h2 id="faq-zh-hans">常见问题</h2>
+<h3>开始使用</h3>
+<details><summary>如何新增人物？</summary><div class="answer"><p>在主页、“好人”或“坏人”页点右上角的新增人物按钮，输入姓名和关系，选择头像、群组和初始分数，然后点“储存”。</p><p>头像可以选用预设的卡通头像（5 男 5 女），也可以使用自己的照片。</p></div></details>
+<details><summary>如何记录事件？</summary><div class="answer"><p>点“+”按钮，选择人物，输入主题、日期和发生的事情，再选择“好事（加分）”或“坏事（减分）”并设定分数，然后点“储存”。</p><p>每件事件最多可添加 10 个照片或视频。</p></div></details>
+<details><summary>分数如何计算？</summary><div class="answer"><p>每名人物由初始分数开始，每件事件按顺序加分或减分。分数最高 100 分，最低 -100 分，到达上限或下限后不会再增加或减少。</p><p>分数为 0 或以上的人物列入“好人”，低于 0 的列入“坏人”。</p></div></details>
+<details><summary>为什么不能更改初始分数？</summary><div class="answer"><p>初始分数只能在新增人物时设定，保存后无法更改，这是本 App 的设计。</p><p>如果设定错了，可以删除该人物后重新新增。请注意，删除人物会同时删除其所有事件、照片和视频。</p></div></details>
+<details><summary>如何编辑或删除人物和事件？</summary><div class="answer"><p>进入人物页或事件页，点右上角的“⋯”按钮，选择编辑或删除。在“好人”或“坏人”页长按人物，也可以编辑或删除。</p><p>删除后无法恢复。</p></div></details>
+<details><summary>如何使用群组和更改排列方式？</summary><div class="answer"><p>在“设定 &gt; 群组管理”可以新增群组、更改名称和颜色，或删除群组。删除群组不会删除人物，相关人物会变成“未分组”。</p><p>在“好人”或“坏人”页点左上角的排列按钮，可选择“分数：高至低”、“分数：低至高”或“按群组”。</p></div></details>
+<details><summary>如何更改风格和语言？</summary><div class="answer"><p>在“设定”页可以选择风格（一般、西式、中式）和语言（跟随系统、繁體中文、简体中文、English）。</p></div></details>
+<h3>订阅</h3>
+<details><summary>免费版和无限版有什么区别？</summary><div class="answer"><p>免费版最多可添加 4 名人物，每名人物最多 10 件事件。订阅无限版后，人物和事件数量不限。照片、视频、群组和风格等其他功能，两者相同。</p><p>无限版设有连续包月、连续包季和连续包年方案，价格以 App 内订阅页显示的为准。</p></div></details>
+<details><summary>如何订阅？</summary><div class="answer"><p>点主页上方的“订阅”按钮，或前往“设定 &gt; 订阅”，选择方案后点“立即订阅”。</p><p>付款由 Apple 的 App Store 处理。订阅会自动续期，直至你取消为止。</p></div></details>
+<details><summary>如何取消或更改订阅？</summary><div class="answer"><p>在 App 内：前往“设定”，点“管理或更改订阅”。</p><p>在 iPhone 上：</p><ol><li>打开“设置”，轻点你的姓名。</li><li>轻点“订阅”。</li><li>轻点本 App 的订阅。</li><li>轻点“取消订阅”。</li></ol><p>详情请参阅 <a href="https://support.apple.com/zh-cn/118428" target="_blank" rel="noopener noreferrer">Apple 的取消订阅说明</a>。</p></div></details>
+<details><summary>取消订阅后，我的记录会消失吗？</summary><div class="answer"><p>不会。已添加的人物和事件会保留，你可以继续查看。</p><p>不过，如果人物或事件数量已达到免费版上限，就要重新订阅才可以再新增。</p></div></details>
+<details><summary>换了手机或重新安装 App 后，如何恢复订阅？</summary><div class="answer"><p>用购买时的同一个 Apple 账户登录，然后在 App 内前往“设定”，点“恢复购买”。</p><p>请注意，恢复购买只会恢复订阅资格，不会恢复人物和事件记录。</p></div></details>
+<details><summary>已经付款，但 App 仍然显示免费版？</summary><div class="answer"><p>请依次尝试：</p><ul><li>确认设备已连接互联网</li><li>确认登录的 Apple 账户与购买时相同</li><li>在“设定”点“恢复购买”</li><li>关闭并重新打开 App</li></ul><p>如果问题仍然存在，请发送邮件联系我们。</p></div></details>
+<details><summary>如何申请退款？</summary><div class="answer"><p>所有付款均由 Apple 处理，我们无法代为退款。你可以登录 <a href="https://reportaproblem.apple.com/" target="_blank" rel="noopener noreferrer">reportaproblem.apple.com</a> 向 Apple 申请退款。</p><p>详情请参阅 <a href="https://support.apple.com/zh-cn/118223" target="_blank" rel="noopener noreferrer">Apple 的退款说明</a>。</p></div></details>
+<h3>数据与隐私</h3>
+<details><summary>我的数据保存在哪里？</summary><div class="answer"><p>所有人物、事件、照片和视频只会保存在你的设备上，不会上传给我们，我们也无法查看或取回。</p><p>详情请参阅<a href="https://pakpaknamnam19-eng.github.io/pakpaknamnam.github.io/index.html" data-privacy target="_blank" rel="noopener noreferrer">隐私政策</a>。</p></div></details>
+<details><summary>换手机时可以转移数据吗？</summary><div class="answer"><p>本 App 没有导出或云端同步功能。</p><p>如果你用 iCloud 或电脑备份整部 iPhone，本 App 的数据可能会包含在备份内，并在恢复备份到新手机时一并恢复。</p></div></details>
+<details><summary>删除 App 后，数据还在吗？</summary><div class="answer"><p>不在。从设备删除 App 会同时移除 App 内的所有数据，我们无法替你恢复。</p></div></details>
+<details><summary>如何清除所有数据？</summary><div class="answer"><p>前往“设定 &gt; 资料”，点“清除所有资料”。此操作无法撤销。</p></div></details>
+<h3>疑难解答</h3>
+<details><summary>无法添加照片或视频？</summary><div class="answer"><p>请确认设备有足够的存储空间。如果照片或视频保存在 iCloud，请先连接互联网，待下载完成后再试一次。</p><p>每件事件最多可添加 10 个照片或视频。</p></div></details>
+<details><summary>App 无法打开或运行不正常？</summary><div class="answer"><p>请先关闭并重新打开 App，然后重新启动 iPhone，并在 App Store 检查有没有更新版本。</p><p>请不要为了解决问题而删除 App，因为这会一并删除所有记录。如果问题仍然存在，请发送邮件联系我们。</p></div></details>
+<details><summary>本 App 支持什么设备？</summary><div class="answer"><p>iPhone，需要 iOS 17.0 或以上版本。</p></div></details>
+</section>
+<p class="more"><a href="https://pakpaknamnam19-eng.github.io/pakpaknamnam.github.io/index.html" data-privacy target="_blank" rel="noopener noreferrer">隐私政策</a><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">使用条款</a></p>
+</article>
+
+<article class="support" id="en" lang="en" data-lang="en">
+<p class="intro">If you run into a problem with <span data-fill="appName">賞罰善悪簿</span>, or have feedback or a suggestion, please get in touch.</p>
+<section class="contact" aria-labelledby="contact-en">
+<h2 id="contact-en">Contact us</h2>
+<dl><dt>Email</dt><dd><a data-mail="text" href="mailto:pakpaknamnam19@gmail.com">pakpaknamnam19@gmail.com</a></dd><dt>Developer</dt><dd data-fill="developer">LAW CHI SANG</dd></dl>
+<a class="button" data-mail="button" href="mailto:pakpaknamnam19@gmail.com">Send an email</a>
+<p class="tip">To help us look into it, please include:</p><ul><li>Your device model and iOS version</li><li>The app version (in the app, Settings &gt; About &gt; Version)</li><li>A description of the problem, with a screenshot if you can</li></ul>
+<p class="note">Your records are stored only on your own device and we cannot see them, so please describe what happened in your email.</p>
+</section>
+<section class="faq" aria-labelledby="faq-en">
+<h2 id="faq-en">Frequently asked questions</h2>
+<h3>Getting started</h3>
+<details><summary>How do I add a person?</summary><div class="answer"><p>On the Home, Good or Bad page, tap the add person button in the top right corner. Enter a name and relationship, choose an avatar, a group and a starting score, then tap Save.</p><p>You can pick one of the cartoon avatars (5 male, 5 female) or use your own photo.</p></div></details>
+<details><summary>How do I record an event?</summary><div class="answer"><p>Tap the + button and choose a person. Enter a title, a date and what happened, choose “Good deed (+)” or “Bad deed (−)”, set the points, then tap Save.</p><p>You can add up to 10 photos or videos to each event.</p></div></details>
+<details><summary>How is the score calculated?</summary><div class="answer"><p>Each person starts from their starting score, and every event adds or deducts points in order. The score cannot go above 100 or below -100.</p><p>People with a score of 0 or above are listed under Good. People with a score below 0 are listed under Bad.</p></div></details>
+<details><summary>Why can’t I change the starting score?</summary><div class="answer"><p>The starting score is set when you add a person and cannot be changed after saving. This is how the app is designed.</p><p>If you set it wrongly, you can delete the person and add them again. Deleting a person also deletes all of their events, photos and videos.</p></div></details>
+<details><summary>How do I edit or delete a person or an event?</summary><div class="answer"><p>Open the person or the event, tap the “⋯” button in the top right corner, then choose edit or delete. On the Good or Bad page you can also touch and hold a person to edit or delete them.</p><p>Deleted items cannot be recovered.</p></div></details>
+<details><summary>How do I use groups and change the sort order?</summary><div class="answer"><p>In Settings &gt; Manage groups you can add, rename, recolour or delete groups. Deleting a group does not delete its people. They move to “No group”.</p><p>On the Good or Bad page, tap the sort button in the top left corner and choose “Score: high to low”, “Score: low to high” or “By group”.</p></div></details>
+<details><summary>How do I change the style or language?</summary><div class="answer"><p>In Settings you can choose a style (Classic, Western or Chinese) and a language (System default, 繁體中文, 简体中文 or English).</p></div></details>
+<h3>Subscription</h3>
+<details><summary>What is the difference between the free plan and Unlimited?</summary><div class="answer"><p>The free plan allows up to 4 people and up to 10 events per person. With an Unlimited subscription there is no limit on people or events. Photos, videos, groups and styles are the same on both.</p><p>Unlimited is offered as monthly, 3-month and yearly plans. Prices are shown on the subscription page in the app.</p></div></details>
+<details><summary>How do I subscribe?</summary><div class="answer"><p>Tap the Subscribe button at the top of the Home page, or go to Settings &gt; Subscription. Choose a plan and tap “Subscribe now”.</p><p>Payment is handled by Apple through the App Store. The subscription renews automatically until you cancel it.</p></div></details>
+<details><summary>How do I cancel or change my subscription?</summary><div class="answer"><p>In the app: go to Settings and tap “Manage or change subscription”.</p><p>On your iPhone:</p><ol><li>In Settings, tap your name.</li><li>Tap Subscriptions.</li><li>Tap this app’s subscription.</li><li>Tap Cancel Subscription.</li></ol><p>For details, see <a href="https://support.apple.com/en-us/118428" target="_blank" rel="noopener noreferrer">Apple’s guide to cancelling a subscription</a>.</p></div></details>
+<details><summary>Will I lose my records if I cancel?</summary><div class="answer"><p>No. The people and events you have already added are kept and you can still view them.</p><p>If you are at or over the free plan limits, you will need to subscribe again before you can add more.</p></div></details>
+<details><summary>How do I restore my subscription on a new phone or after reinstalling?</summary><div class="answer"><p>Sign in with the same Apple Account you used to subscribe, then in the app go to Settings and tap “Restore purchases”.</p><p>Restoring purchases only restores your subscription. It does not restore people or events.</p></div></details>
+<details><summary>I have paid, but the app still shows the free plan.</summary><div class="answer"><p>Please try the following in order:</p><ul><li>Check that your device is connected to the internet</li><li>Check that you are signed in with the Apple Account you used to subscribe</li><li>In Settings, tap “Restore purchases”</li><li>Close the app and open it again</li></ul><p>If the problem continues, please email us.</p></div></details>
+<details><summary>How do I request a refund?</summary><div class="answer"><p>All payments are handled by Apple, so we cannot issue refunds ourselves. You can request a refund from Apple at <a href="https://reportaproblem.apple.com/" target="_blank" rel="noopener noreferrer">reportaproblem.apple.com</a>.</p><p>For details, see <a href="https://support.apple.com/en-us/118223" target="_blank" rel="noopener noreferrer">Apple’s guide to requesting a refund</a>.</p></div></details>
+<h3>Data and privacy</h3>
+<details><summary>Where is my data stored?</summary><div class="answer"><p>All people, events, photos and videos are stored only on your device. Nothing is uploaded to us, and we cannot view or retrieve it.</p><p>For details, see the <a href="https://pakpaknamnam19-eng.github.io/pakpaknamnam.github.io/index.html" data-privacy target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</p></div></details>
+<details><summary>Can I move my data to a new phone?</summary><div class="answer"><p>The app has no export or cloud sync feature.</p><p>If you back up your whole iPhone with iCloud or a computer, the app’s data may be included in that backup and restored along with it on your new phone.</p></div></details>
+<details><summary>Is my data kept after I delete the app?</summary><div class="answer"><p>No. Deleting the app from your device removes all of its data, and we cannot recover it for you.</p></div></details>
+<details><summary>How do I erase all data?</summary><div class="answer"><p>Go to Settings &gt; Data and tap “Erase all data”. This cannot be undone.</p></div></details>
+<h3>Troubleshooting</h3>
+<details><summary>A photo or video could not be added.</summary><div class="answer"><p>Check that your device has enough free storage. If the photo or video is stored in iCloud, connect to the internet, wait for it to download, then try again.</p><p>You can add up to 10 photos or videos to each event.</p></div></details>
+<details><summary>The app will not open or is not working properly.</summary><div class="answer"><p>Close the app and open it again, then restart your iPhone, and check the App Store for an update.</p><p>Please do not delete the app to fix a problem, because that also deletes all of your records. If the problem continues, please email us.</p></div></details>
+<details><summary>Which devices are supported?</summary><div class="answer"><p>iPhone with iOS 17.0 or later.</p></div></details>
+</section>
+<p class="more"><a href="https://pakpaknamnam19-eng.github.io/pakpaknamnam.github.io/index.html" data-privacy target="_blank" rel="noopener noreferrer">Privacy Policy</a><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">Terms of Use</a></p>
+</article>
+  </main>
+
+  <footer>
+    <span lang="zh-Hant" data-fill="appName">賞罰善悪簿</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var LANGS = ["zh-hant", "zh-hans", "en"];
+  var HTML_LANG = { "zh-hant": "zh-Hant", "zh-hans": "zh-Hans", "en": "en" };
+  var PAGE = { "zh-hant": "技術支援", "zh-hans": "技术支持", "en": "Support" };
+  var cfg = window.SUPPORT || {};
+  var root = document.documentElement;
+
+  function value(key) { return String(cfg[key] || "").trim(); }
+
+  // 把上方 SUPPORT 的設定套用到整頁
+  function fillIn() {
+    var nodes = document.querySelectorAll("[data-fill]");
+    for (var i = 0; i < nodes.length; i++) {
+      var key = nodes[i].getAttribute("data-fill");
+      if (value(key)) { nodes[i].textContent = value(key); }
+    }
+    var email = value("email");
+    var mails = document.querySelectorAll("a[data-mail]");
+    for (var j = 0; j < mails.length; j++) {
+      if (!email) { continue; }
+      var subject = value("appName") ? "?subject=" + encodeURIComponent(value("appName") + " Support") : "";
+      mails[j].href = "mailto:" + email + subject;
+      if (mails[j].getAttribute("data-mail") === "text") { mails[j].textContent = email; }
+    }
+    var privacy = value("privacyURL");
+    var links = document.querySelectorAll("a[data-privacy]");
+    for (var k = 0; k < links.length; k++) {
+      if (privacy) { links[k].href = privacy; }
+    }
+  }
+
+  function detect() {
+    var hash = (location.hash || "").replace("#", "").toLowerCase();
+    if (LANGS.indexOf(hash) !== -1) { return hash; }
+    var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+    for (var i = 0; i < list.length; i++) {
+      var tag = String(list[i]).toLowerCase();
+      if (tag.indexOf("zh") === 0) {
+        if (tag.indexOf("hans") !== -1 || tag === "zh-cn" || tag === "zh-sg" || tag === "zh-my" || tag === "zh") {
+          return "zh-hans";
+        }
+        return "zh-hant";
+      }
+      if (tag.indexOf("en") === 0) { return "en"; }
+    }
+    return "en";
+  }
+
+  function show(lang) {
+    var nodes = document.querySelectorAll("[data-lang]");
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].classList.toggle("on", nodes[i].getAttribute("data-lang") === lang);
+    }
+    var links = document.querySelectorAll(".lang");
+    for (var j = 0; j < links.length; j++) {
+      if (links[j].getAttribute("data-set") === lang) {
+        links[j].setAttribute("aria-current", "true");
+      } else {
+        links[j].removeAttribute("aria-current");
+      }
+    }
+    root.lang = HTML_LANG[lang];
+    document.title = PAGE[lang] + (value("appName") ? " | " + value("appName") : "");
+  }
+
+  root.classList.add("js");
+  // 語言改由按鈕切換，移除錨點，避免帶 #en 等網址開啟時頁面跳到中段
+  var articles = document.querySelectorAll("article[data-lang]");
+  for (var a = 0; a < articles.length; a++) { articles[a].removeAttribute("id"); }
+  fillIn();
+  show(detect());
+
+  var buttons = document.querySelectorAll(".lang");
+  for (var b = 0; b < buttons.length; b++) {
+    buttons[b].addEventListener("click", function (event) {
+      event.preventDefault();
+      var lang = this.getAttribute("data-set");
+      show(lang);
+      try { history.replaceState(null, "", "#" + lang); } catch (error) { /* 預覽環境可能不允許，忽略即可 */ }
+      window.scrollTo(0, 0);
+    });
+  }
+  window.addEventListener("hashchange", function () { show(detect()); });
+})();
+</script>
+</body>
+</html>
