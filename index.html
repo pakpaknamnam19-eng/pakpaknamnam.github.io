@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>私隱政策 | 償罰善悪簿</title>
+<meta name="description" content="償罰善悪簿 私隱政策 / 隐私政策 / Privacy Policy">
+<meta name="color-scheme" content="light dark">
+
+<script>
+  /* ============================================================
+     上載前只需要修改以下三行（保留引號）
+     developer      你在 Apple Developer Program 登記的姓名或公司名稱
+     email          用戶可以聯絡你的電郵地址
+     effectiveDate  生效日期，格式為 年-月-日，例如 "2026-12-31"
+     ============================================================ */
+  var POLICY = {
+    developer: "LAW CHI SANG",
+    email: "pakpaknamnam19@gmail.com",
+    effectiveDate: "2026-12-01"
+  };
+</script>
+
+<style>
+  :root {
+    --bg: #fbfaf8;
+    --surface: #ffffff;
+    --text: #1d1b22;
+    --muted: #5f5b6b;
+    --accent: #6d28d9;
+    --rule: rgba(29, 27, 34, 0.12);
+    --fill-bg: #fff3bf;
+    --fill-text: #5c4400;
+    --font-body: -apple-system, BlinkMacSystemFont, "PingFang HK", "PingFang TC", "PingFang SC",
+      "Noto Sans TC", "Noto Sans SC", "Microsoft JhengHei", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    --font-display: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "PingFang HK", "PingFang TC",
+      "PingFang SC", "Noto Sans TC", "Noto Sans SC", "Microsoft JhengHei", "Microsoft YaHei", "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #15131a;
+      --surface: #1e1b25;
+      --text: #ece9f2;
+      --muted: #a9a4b8;
+      --accent: #c4b5fd;
+      --rule: rgba(236, 233, 242, 0.14);
+      --fill-bg: #4a3a00;
+      --fill-text: #ffe8a3;
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-underline-offset: 3px; overflow-wrap: anywhere; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+  .skip {
+    position: absolute; left: 16px; top: -60px;
+    background: var(--surface); color: var(--text);
+    padding: 10px 14px; border-radius: 8px; border: 1px solid var(--rule);
+  }
+  .skip:focus { top: 12px; }
+
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+
+  header.top { padding: 40px 0 28px; border-bottom: 1px solid var(--rule); }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand img { width: 44px; height: 44px; border-radius: 10px; display: block; }
+  .brand .name { font-family: var(--font-display); font-weight: 700; font-size: 17px; letter-spacing: 0.02em; }
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 6vw, 44px);
+    line-height: 1.2;
+    font-weight: 800;
+    margin: 28px 0 0;
+    letter-spacing: 0.01em;
+  }
+  h1 span { display: block; }
+  h1 span + span { font-size: 0.55em; font-weight: 700; color: var(--muted); margin-top: 6px; }
+
+  nav.langs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+  .lang {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: 0 16px;
+    border: 1px solid var(--rule); border-radius: 999px;
+    background: transparent; color: var(--text);
+    font-size: 15px; font-weight: 600; text-decoration: none;
+  }
+  .lang:hover { border-color: var(--accent); color: var(--accent); }
+  .lang[aria-current="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+
+  main { padding: 8px 0 56px; }
+  .policy { padding-top: 28px; }
+  .policy + .policy { margin-top: 56px; border-top: 1px solid var(--rule); }
+  .meta { color: var(--muted); font-size: 15px; margin: 0 0 12px; }
+  .intro { font-size: 19px; line-height: 1.7; margin: 0 0 8px; }
+
+  .clause { padding-top: 28px; }
+  h2 {
+    font-family: var(--font-display);
+    font-size: 21px; line-height: 1.4; font-weight: 700;
+    margin: 0 0 10px;
+    display: flex; gap: 12px; align-items: baseline;
+  }
+  h2 .num {
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+    min-width: 1.4em;
+  }
+  .clause p, .clause ul { margin: 0 0 12px; padding-left: calc(1.4em * 21 / 17 + 12px); }
+  .clause ul { list-style: none; }
+  .clause li { position: relative; padding-left: 18px; margin-bottom: 4px; }
+  .clause li::before {
+    content: ""; position: absolute; left: 0; top: 0.78em;
+    width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+  }
+
+  .fill { background: var(--fill-bg); color: var(--fill-text); padding: 1px 6px; border-radius: 4px; }
+  .fill.done { background: none; color: inherit; padding: 0; }
+
+  footer { border-top: 1px solid var(--rule); padding: 24px 0 48px; color: var(--muted); font-size: 14px; }
+
+  /* 有 JavaScript 時只顯示所選語言；沒有 JavaScript 時三種語言全部顯示 */
+  .js [data-lang]:not(.on) { display: none; }
+  .js .policy + .policy { margin-top: 0; border-top: 0; }
+  .js h1 span.on { font-size: 1em; font-weight: 800; color: inherit; margin-top: 0; }
+
+  @media (max-width: 480px) {
+    body { font-size: 16px; }
+    .wrap { padding: 0 20px; }
+    header.top { padding-top: 28px; }
+    .intro { font-size: 17px; }
+    h2 { font-size: 19px; }
+    .clause p, .clause ul { padding-left: 0; }
+  }
+  @media print {
+    nav.langs, .skip { display: none; }
+    body { background: #fff; color: #000; font-size: 12pt; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <img src="data:image/jpeg;base64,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" alt="" width="44" height="44">
+      <span class="name" lang="zh-Hant">償罰善悪簿</span>
+    </div>
+    <h1><span lang="zh-Hant" data-lang="zh-hant">私隱政策</span><span lang="zh-Hans" data-lang="zh-hans">隐私政策</span><span lang="en" data-lang="en">Privacy Policy</span></h1>
+    <nav class="langs" aria-label="Language"><a class="lang" href="#zh-hant" lang="zh-Hant" data-set="zh-hant">繁體中文</a><a class="lang" href="#zh-hans" lang="zh-Hans" data-set="zh-hans">简体中文</a><a class="lang" href="#en" lang="en" data-set="en">English</a></nav>
+  </header>
+
+  <main id="content">
+<article class="policy" id="zh-hant" lang="zh-Hant" data-lang="zh-hant">
+<p class="meta">生效日期：<span class="fill" data-fill="date">[生效日期]</span></p>
+<p class="intro">「償罰善悪簿」（下稱「本 App」）由 <span class="fill" data-fill="developer">[開發者名稱]</span>（下稱「我們」）開發。本政策說明本 App 如何處理你的資料。</p>
+<section class="clause"><h2><span class="num">1</span>概要</h2>
+<p>我們不會收集你的個人資料。你在本 App 內輸入的所有內容只會儲存在你自己的裝置上，不會傳送給我們。本 App 不設帳戶註冊，沒有廣告，沒有分析工具，也沒有追蹤技術。</p>
+</section>
+<section class="clause"><h2><span class="num">2</span>儲存在你裝置上的資料</h2>
+<p>本 App 會在你的裝置上儲存以下由你輸入的內容：</p>
+<ul><li>人物資料：姓名、關係、頭像、群組、初始分數</li><li>事件記錄：主題、日期、事情經過、分數，以及你加入的相片和影片</li><li>App 設定：風格、語言、排列方式</li></ul>
+<p>這些資料只存放在本 App 在你裝置上的儲存空間內，我們無法存取、查看或取回。</p>
+</section>
+<section class="clause"><h2><span class="num">3</span>相片和影片</h2>
+<p>本 App 使用系統提供的相片選擇器。只有你親自選取的相片和影片才會複製到本 App 內。本 App 不會要求存取你的整個相片圖庫，也不會使用相機、麥克風或位置資料。</p>
+</section>
+<section class="clause"><h2><span class="num">4</span>訂閱及付款</h2>
+<p>訂閱由 Apple 的 App Store 處理。我們不會收到或儲存你的姓名、Apple 帳戶、付款卡資料或帳單地址。本 App 只會向 Apple 查詢你的訂閱是否有效，以便解除人物和事件數量的上限。</p>
+<p>Apple 可能會向我們提供不能識別個人身份的統計資料，例如下載次數和銷售數字。Apple 如何處理你的購買資料，受 Apple 的私隱政策規管：<a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">https://www.apple.com/legal/privacy/</a></p>
+</section>
+<section class="clause"><h2><span class="num">5</span>備份</h2>
+<p>如果你開啟了 iCloud 備份，或用電腦備份你的裝置，本 App 的資料可能會包含在你的裝置備份內。備份由你和 Apple 管理，我們無法存取。</p>
+</section>
+<section class="clause"><h2><span class="num">6</span>關於其他人的資料</h2>
+<p>本 App 讓你記錄身邊的人的資料，例如姓名、相片和事件。這些內容由你自行輸入和保管，只會留在你的裝置上。請負責任地使用本 App，並遵守你所在地的適用法律。</p>
+</section>
+<section class="clause"><h2><span class="num">7</span>保留及刪除資料</h2>
+<p>你可以隨時：</p>
+<ul><li>刪除個別人物或事件</li><li>在「設定 &gt; 資料 &gt; 清除所有資料」一次過刪除所有內容</li><li>從裝置刪除本 App，App 內的所有資料會一併移除</li></ul>
+<p>由於我們沒有你的資料，我們無法替你復原已刪除的內容。</p>
+</section>
+<section class="clause"><h2><span class="num">8</span>兒童私隱</h2>
+<p>本 App 不會收集任何人的個人資料，包括兒童。</p>
+</section>
+<section class="clause"><h2><span class="num">9</span>外部連結</h2>
+<p>本 App 內的「使用條款」和「私隱政策」連結會在瀏覽器開啟外部網頁。這些網頁的寄存服務可能會記錄一般的網站存取紀錄，例如 IP 位址。</p>
+</section>
+<section class="clause"><h2><span class="num">10</span>政策更改</h2>
+<p>如果本政策有任何更改，我們會在本頁公布新版本，並更新生效日期。</p>
+</section>
+<section class="clause"><h2><span class="num">11</span>聯絡我們</h2>
+<p>如對本政策有任何疑問，請電郵至：<span class="fill" data-fill="email">[聯絡電郵]</span></p>
+</section>
+</article>
+
+<article class="policy" id="zh-hans" lang="zh-Hans" data-lang="zh-hans">
+<p class="meta">生效日期：<span class="fill" data-fill="date">[生效日期]</span></p>
+<p class="intro">“償罰善悪簿”（以下简称“本 App”）由 <span class="fill" data-fill="developer">[开发者名称]</span>（以下简称“我们”）开发。本政策说明本 App 如何处理你的数据。</p>
+<section class="clause"><h2><span class="num">1</span>概要</h2>
+<p>我们不会收集你的个人信息。你在本 App 内输入的所有内容只会保存在你自己的设备上，不会发送给我们。本 App 无需注册账户，没有广告，没有分析工具，也没有跟踪技术。</p>
+</section>
+<section class="clause"><h2><span class="num">2</span>保存在你设备上的数据</h2>
+<p>本 App 会在你的设备上保存以下由你输入的内容：</p>
+<ul><li>人物信息：姓名、关系、头像、群组、初始分数</li><li>事件记录：主题、日期、事情经过、分数，以及你添加的照片和视频</li><li>App 设置：风格、语言、排序方式</li></ul>
+<p>这些数据只存放在本 App 在你设备上的存储空间内，我们无法访问、查看或取回。</p>
+</section>
+<section class="clause"><h2><span class="num">3</span>照片和视频</h2>
+<p>本 App 使用系统提供的照片选择器。只有你亲自选取的照片和视频才会复制到本 App 内。本 App 不会要求访问你的整个照片图库，也不会使用相机、麦克风或位置信息。</p>
+</section>
+<section class="clause"><h2><span class="num">4</span>订阅及付款</h2>
+<p>订阅由 Apple 的 App Store 处理。我们不会收到或保存你的姓名、Apple 账户、付款卡信息或账单地址。本 App 只会向 Apple 查询你的订阅是否有效，以便解除人物和事件数量的上限。</p>
+<p>Apple 可能会向我们提供无法识别个人身份的统计数据，例如下载次数和销售数字。Apple 如何处理你的购买信息，受 Apple 的隐私政策约束：<a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">https://www.apple.com/legal/privacy/</a></p>
+</section>
+<section class="clause"><h2><span class="num">5</span>备份</h2>
+<p>如果你开启了 iCloud 备份，或用电脑备份你的设备，本 App 的数据可能会包含在你的设备备份内。备份由你和 Apple 管理，我们无法访问。</p>
+</section>
+<section class="clause"><h2><span class="num">6</span>关于其他人的信息</h2>
+<p>本 App 让你记录身边的人的信息，例如姓名、照片和事件。这些内容由你自行输入和保管，只会留在你的设备上。请负责任地使用本 App，并遵守你所在地的适用法律。</p>
+</section>
+<section class="clause"><h2><span class="num">7</span>保留及删除数据</h2>
+<p>你可以随时：</p>
+<ul><li>删除个别人物或事件</li><li>在“设定 &gt; 资料 &gt; 清除所有资料”一次删除所有内容</li><li>从设备删除本 App，App 内的所有数据会一并移除</li></ul>
+<p>由于我们没有你的数据，我们无法替你恢复已删除的内容。</p>
+</section>
+<section class="clause"><h2><span class="num">8</span>儿童隐私</h2>
+<p>本 App 不会收集任何人的个人信息，包括儿童。</p>
+</section>
+<section class="clause"><h2><span class="num">9</span>外部链接</h2>
+<p>本 App 内的“使用条款”和“隐私政策”链接会在浏览器打开外部网页。这些网页的托管服务可能会记录一般的网站访问记录，例如 IP 地址。</p>
+</section>
+<section class="clause"><h2><span class="num">10</span>政策变更</h2>
+<p>如果本政策有任何变更，我们会在本页公布新版本，并更新生效日期。</p>
+</section>
+<section class="clause"><h2><span class="num">11</span>联系我们</h2>
+<p>如对本政策有任何疑问，请发送电子邮件至：<span class="fill" data-fill="email">[联系邮箱]</span></p>
+</section>
+</article>
+
+<article class="policy" id="en" lang="en" data-lang="en">
+<p class="meta">Effective date: <span class="fill" data-fill="date">[Effective date]</span></p>
+<p class="intro">償罰善悪簿 (the "App") is developed by <span class="fill" data-fill="developer">[Developer name]</span> ("we", "us"). This policy explains how the App handles your information.</p>
+<section class="clause"><h2><span class="num">1</span>Summary</h2>
+<p>We do not collect your personal information. Everything you enter in the App is stored only on your own device and is not sent to us. The App has no account sign-up, no advertising, no analytics tools and no tracking technology.</p>
+</section>
+<section class="clause"><h2><span class="num">2</span>Data stored on your device</h2>
+<p>The App stores the following content that you enter, on your device:</p>
+<ul><li>People: name, relationship, avatar, group and starting score</li><li>Events: title, date, what happened, points, and any photos and videos you add</li><li>App settings: style, language and sort order</li></ul>
+<p>This data is kept only in the App's storage on your device. We cannot access, view or retrieve it.</p>
+</section>
+<section class="clause"><h2><span class="num">3</span>Photos and videos</h2>
+<p>The App uses the photo picker provided by the system. Only the photos and videos you choose yourself are copied into the App. The App does not ask for access to your whole photo library, and does not use the camera, microphone or location.</p>
+</section>
+<section class="clause"><h2><span class="num">4</span>Subscription and payment</h2>
+<p>Subscriptions are handled by Apple's App Store. We do not receive or store your name, Apple account, payment card details or billing address. The App only checks with Apple whether your subscription is active, so that it can remove the limits on people and events.</p>
+<p>Apple may give us statistics that do not identify you, such as download counts and sales figures. Apple's handling of your purchase information is governed by Apple's Privacy Policy: <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">https://www.apple.com/legal/privacy/</a></p>
+</section>
+<section class="clause"><h2><span class="num">5</span>Backups</h2>
+<p>If you turn on iCloud Backup, or back up your device to a computer, the App's data may be included in your device backup. Backups are managed by you and Apple. We cannot access them.</p>
+</section>
+<section class="clause"><h2><span class="num">6</span>Information about other people</h2>
+<p>The App lets you record information about people around you, such as names, photos and events. You enter and keep this content yourself, and it stays on your device. Please use the App responsibly and follow the laws that apply where you live.</p>
+</section>
+<section class="clause"><h2><span class="num">7</span>Keeping and deleting data</h2>
+<p>At any time you can:</p>
+<ul><li>Delete an individual person or event</li><li>Delete everything at once in Settings &gt; Data &gt; Erase all data</li><li>Delete the App from your device, which removes all data in the App</li></ul>
+<p>Because we do not hold your data, we cannot restore anything you have deleted.</p>
+</section>
+<section class="clause"><h2><span class="num">8</span>Children&#x27;s privacy</h2>
+<p>The App does not collect personal information from anyone, including children.</p>
+</section>
+<section class="clause"><h2><span class="num">9</span>External links</h2>
+<p>The Terms of Use and Privacy Policy links in the App open external web pages in your browser. The services hosting those pages may keep ordinary website access logs, such as IP addresses.</p>
+</section>
+<section class="clause"><h2><span class="num">10</span>Changes to this policy</h2>
+<p>If this policy changes, we will post the new version on this page and update the effective date.</p>
+</section>
+<section class="clause"><h2><span class="num">11</span>Contact us</h2>
+<p>If you have any questions about this policy, email: <span class="fill" data-fill="email">[Contact email]</span></p>
+</section>
+</article>
+  </main>
+
+  <footer>
+    <span lang="zh-Hant">償罰善悪簿</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var LANGS = ["zh-hant", "zh-hans", "en"];
+  var HTML_LANG = { "zh-hant": "zh-Hant", "zh-hans": "zh-Hans", "en": "en" };
+  var TITLE = { "zh-hant": "私隱政策 | 償罰善悪簿", "zh-hans": "隐私政策 | 償罰善悪簿", "en": "Privacy Policy | 償罰善悪簿" };
+  var root = document.documentElement;
+
+  function formatDate(iso, lang) {
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(iso);
+    if (!m) { return iso; }
+    var y = +m[1], mo = +m[2], d = +m[3];
+    if (lang === "en") {
+      var names = ["January", "February", "March", "April", "May", "June", "July",
+        "August", "September", "October", "November", "December"];
+      return (names[mo - 1] || mo) + " " + d + ", " + y;
+    }
+    return y + "年" + mo + "月" + d + "日";
+  }
+
+  function fillIn() {
+    var cfg = window.POLICY || {};
+    var nodes = document.querySelectorAll(".fill");
+    for (var i = 0; i < nodes.length; i++) {
+      var node = nodes[i];
+      var kind = node.getAttribute("data-fill");
+      var article = node.closest("[data-lang]");
+      var lang = article ? article.getAttribute("data-lang") : "en";
+      var value = "";
+      if (kind === "developer") { value = (cfg.developer || "").trim(); }
+      if (kind === "email") { value = (cfg.email || "").trim(); }
+      if (kind === "date") { value = (cfg.effectiveDate || "").trim(); }
+      if (!value) { continue; }
+      node.textContent = "";
+      if (kind === "email") {
+        var link = document.createElement("a");
+        link.href = "mailto:" + value;
+        link.textContent = value;
+        node.appendChild(link);
+      } else {
+        node.textContent = kind === "date" ? formatDate(value, lang) : value;
+      }
+      node.classList.add("done");
+    }
+  }
+
+  function detect() {
+    var hash = (location.hash || "").replace("#", "").toLowerCase();
+    if (LANGS.indexOf(hash) !== -1) { return hash; }
+    var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+    for (var i = 0; i < list.length; i++) {
+      var tag = String(list[i]).toLowerCase();
+      if (tag.indexOf("zh") === 0) {
+        if (tag.indexOf("hans") !== -1 || tag === "zh-cn" || tag === "zh-sg" || tag === "zh-my" || tag === "zh") {
+          return "zh-hans";
+        }
+        return "zh-hant";
+      }
+      if (tag.indexOf("en") === 0) { return "en"; }
+    }
+    return "en";
+  }
+
+  function show(lang) {
+    var nodes = document.querySelectorAll("[data-lang]");
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].classList.toggle("on", nodes[i].getAttribute("data-lang") === lang);
+    }
+    var links = document.querySelectorAll(".lang");
+    for (var j = 0; j < links.length; j++) {
+      if (links[j].getAttribute("data-set") === lang) {
+        links[j].setAttribute("aria-current", "true");
+      } else {
+        links[j].removeAttribute("aria-current");
+      }
+    }
+    root.lang = HTML_LANG[lang];
+    document.title = TITLE[lang];
+  }
+
+  root.classList.add("js");
+  // 語言改由按鈕切換，移除錨點，避免帶 #en 等網址開啟時頁面跳到中段
+  var articles = document.querySelectorAll("article[data-lang]");
+  for (var a = 0; a < articles.length; a++) { articles[a].removeAttribute("id"); }
+  fillIn();
+  show(detect());
+
+  var links = document.querySelectorAll(".lang");
+  for (var k = 0; k < links.length; k++) {
+    links[k].addEventListener("click", function (event) {
+      event.preventDefault();
+      var lang = this.getAttribute("data-set");
+      show(lang);
+      try { history.replaceState(null, "", "#" + lang); } catch (error) { /* 預覽環境可能不允許，忽略即可 */ }
+      window.scrollTo(0, 0);
+    });
+  }
+  window.addEventListener("hashchange", function () { show(detect()); });
+})();
+</script>
+<script data-pplx-inline-edit>
+(function () {
+  if (window === window.top) return;
+
+  const allowedParentOrigins = ["https://www.perplexity.ai","https://perplexity.ai","https://testing.perplexity.ai","https://staging.perplexity.ai","https://*.preview.i.perplexity.ai","http://perplexity.localhost","http://localhost:1420","http://127.0.0.1:1420","http://localhost:3000","http://127.0.0.1:3000","http://localhost:5173","http://127.0.0.1:5173"];
+  const MAX_FONT_BYTES = 500 * 1024;
+  const MAX_TOTAL_FONT_BYTES = 2 * 1024 * 1024;
+  const DEFAULT_LINE_HEIGHT = 16;
+  let scrollForwarding = false;
+  let scrollRaf = 0;
+  let trustedTopOrigin = null;
+
+  // Allow entries like "https://*.preview.i.perplexity.ai" — the wildcard
+  // matches a single DNS label (no dots), so "https://*.foo" cannot stretch
+  // across multiple labels.
+  function matchesAllowedOrigin(origin) {
+    if (!origin) return false;
+    for (const entry of allowedParentOrigins) {
+      if (!entry.includes("*")) {
+        if (entry === origin) return true;
+        continue;
+      }
+      const pattern = new RegExp(
+        "^" +
+          entry.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^.]+") +
+          "$",
+      );
+      if (pattern.test(origin)) return true;
+    }
+    return false;
+  }
+
+  // Trust decision: when the sender is same-origin-visible (event.origin is a
+  // real origin like https://www.perplexity.ai) we trust event.origin directly.
+  // When event.origin is "null" (opaque broker srcdoc), we fall back to the
+  // broker's stamped `parentOrigin` to identify the top window. The fallback
+  // is claim-only — we rely on the browser's native `targetOrigin` enforcement
+  // on the response path (see postToTrustedTop) to ensure replies can't be
+  // delivered to anyone but the actual top window of that claimed origin.
+  function getTrustedParentOrigin(event) {
+    const forwardedParentOrigin =
+      typeof event.data.parentOrigin === "string" ? event.data.parentOrigin : null;
+    const parentOrigin = event.origin === "null" ? forwardedParentOrigin : event.origin;
+    return matchesAllowedOrigin(parentOrigin) ? parentOrigin : null;
+  }
+
+  // All responses go to window.top with targetOrigin = the allowlisted origin.
+  // An attacker that iframes us inside their own null-origin broker can claim
+  // any parentOrigin they like, but the browser will drop the reply whenever
+  // the real top's origin doesn't match — so the screenshot never leaves.
+  function postToTrustedTop(message) {
+    if (!trustedTopOrigin) return;
+    try {
+      window.top.postMessage(message, trustedTopOrigin);
+    } catch (_error) {}
+  }
+
+  const PICK_CAPABILITIES = ["pick"];
+  const PICK_CHAIN_LENGTH = 4;
+  const PICK_MAX_TEXT_CHARS = 120;
+  const PICK_MAX_HTML_CHARS = 300;
+
+  function truncate(value, maxChars) {
+    return value.length > maxChars ? value.slice(0, maxChars - 1) + "…" : value;
+  }
+
+  function isPickableElement(element) {
+    return (
+      element instanceof Element &&
+      element !== document.documentElement &&
+      element !== document.body
+    );
+  }
+
+  function resolvePickTarget(x, y) {
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
+    const element = document.elementFromPoint(x, y);
+    return isPickableElement(element) ? element.closest("svg") || element : null;
+  }
+
+  function pickLabel(element) {
+    if (element.id) return element.localName + "#" + element.id;
+    return [element.localName].concat(Array.from(element.classList).slice(0, 2)).join(".");
+  }
+
+  // Only attributes that help find the element in source. data-* values and URL
+  // query strings or fragments can carry tokens.
+  const PICK_ATTRIBUTES = new Set([
+    "id",
+    "class",
+    "name",
+    "type",
+    "role",
+    "alt",
+    "aria-label",
+    "href",
+    "src",
+  ]);
+
+  function pickAttributeValue(attribute) {
+    return attribute.name === "href" || attribute.name === "src"
+      ? attribute.value.split(/[?#]/)[0]
+      : attribute.value;
+  }
+
+  function describePickElement(element) {
+    const chain = [];
+    for (
+      let current = element;
+      isPickableElement(current) && chain.length < PICK_CHAIN_LENGTH;
+      current = current.parentElement
+    ) {
+      chain.unshift(current);
+    }
+    const attributes = Array.from(element.attributes)
+      .filter((attribute) => PICK_ATTRIBUTES.has(attribute.name))
+      .map((attribute) => ` ${attribute.name}="${pickAttributeValue(attribute).replace(/"/g, "&quot;")}"`)
+      .join("");
+    const text = (element.innerText || element.textContent || "").replace(/\s+/g, " ").trim();
+    return {
+      chain: chain.map(pickLabel),
+      html: truncate(`<${element.localName}${attributes}>`, PICK_MAX_HTML_CHARS),
+      text: text ? truncate(text, PICK_MAX_TEXT_CHARS) : undefined,
+    };
+  }
+
+  // Hover asks once per frame, and innerText on a large section forces layout,
+  // so only the rect is re-read while the pointer stays on the same element.
+  // Clicks ask for fresh details since the page may have changed the element.
+  let lastPick = null;
+
+  function describePickTarget(element, fresh) {
+    if (fresh || lastPick?.element !== element) {
+      lastPick = { element, details: describePickElement(element) };
+    }
+    const rect = element.getBoundingClientRect();
+    return {
+      rect: { x: rect.left, y: rect.top, width: rect.width, height: rect.height },
+      ...lastPick.details,
+    };
+  }
+
+  function inlineAll(original, clone) {
+    if (original.nodeType !== 1 || clone.nodeType !== 1) return;
+
+    try {
+      const computedStyle = getComputedStyle(original);
+      // cssText on a computed style is the serialized declaration in modern
+      // Chromium/Safari — a single read beats enumerating ~400 longhand
+      // properties. Firefox returns "" here, so we fall back on empty.
+      const serialized = computedStyle.cssText;
+      if (serialized) {
+        clone.style.cssText = serialized;
+      } else {
+        const parts = new Array(computedStyle.length);
+        for (let index = 0; index < computedStyle.length; index += 1) {
+          const property = computedStyle[index];
+          parts[index] = `${property}:${computedStyle.getPropertyValue(property)};`;
+        }
+        clone.style.cssText = parts.join("");
+      }
+    } catch (_error) {}
+
+    const originalChildren = original.children;
+    const clonedChildren = clone.children;
+    for (
+      let index = 0;
+      index < originalChildren.length && index < clonedChildren.length;
+      index += 1
+    ) {
+      inlineAll(originalChildren[index], clonedChildren[index]);
+    }
+  }
+
+  function extractFontUrl(srcValue) {
+    const matches = [
+      ...srcValue.matchAll(
+        /url\(["']?([^"')]+)["']?\)(?:\s*format\(["']?([^"')]+)["']?\))?/gi,
+      ),
+    ];
+    if (matches.length === 0) return null;
+    const woff2 = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff2"));
+    if (woff2) return woff2[1];
+    const woff = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff"));
+    if (woff) return woff[1];
+    return matches[0][1];
+  }
+
+  // Cache resolved font URL -> data URI across captures. Fonts on a page
+  // essentially never change, and a batch run emits multiple captures back to
+  // back — without this we'd refetch + re-base64 every time.
+  const fontDataUriCache = new Map();
+  const SRC_DECLARATION_RE = /src\s*:\s*[^;}]+/i;
+
+  async function fetchAsDataUri(url) {
+    if (fontDataUriCache.has(url)) return fontDataUriCache.get(url);
+    let dataUri = null;
+    try {
+      const response = await fetch(url, { mode: "cors", credentials: "omit" });
+      if (response.ok) {
+        const blob = await response.blob();
+        if (blob.size <= MAX_FONT_BYTES) {
+          dataUri = await new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onloadend = () =>
+              resolve(typeof reader.result === "string" ? reader.result : null);
+            reader.onerror = () => resolve(null);
+            reader.readAsDataURL(blob);
+          });
+        }
+      }
+    } catch (_error) {
+      dataUri = null;
+    }
+    fontDataUriCache.set(url, dataUri);
+    return dataUri;
+  }
+
+  function collectFontFaceRuleTexts() {
+    const rules = [];
+    for (const sheet of document.styleSheets) {
+      let cssRules;
+      try {
+        cssRules = sheet.cssRules;
+      } catch (_error) {
+        continue;
+      }
+      if (!cssRules) continue;
+      for (const rule of cssRules) {
+        const cssText = rule.cssText || "";
+        if (cssText.startsWith("@font-face")) rules.push(cssText);
+      }
+    }
+    return rules;
+  }
+
+  async function buildInlinedFontCss() {
+    const ruleTexts = collectFontFaceRuleTexts();
+    if (ruleTexts.length === 0) return null;
+
+    const resolved = ruleTexts.map((cssText) => {
+      if (!SRC_DECLARATION_RE.test(cssText)) return null;
+      const srcMatch = cssText.match(/src\s*:\s*([^;}]+)[;}]/i);
+      if (!srcMatch) return null;
+      const url = extractFontUrl(srcMatch[1]);
+      if (!url) return null;
+      try {
+        return { cssText, url: new URL(url, document.baseURI).href };
+      } catch (_error) {
+        return null;
+      }
+    });
+
+    const dataUris = await Promise.all(
+      resolved.map((entry) => (entry ? fetchAsDataUri(entry.url) : Promise.resolve(null))),
+    );
+
+    const inlined = [];
+    let totalBytes = 0;
+    for (let index = 0; index < resolved.length; index += 1) {
+      const entry = resolved[index];
+      const dataUri = dataUris[index];
+      if (!entry || !dataUri) continue;
+      const approxBytes = dataUri.length * 0.75;
+      if (totalBytes + approxBytes > MAX_TOTAL_FONT_BYTES) break;
+      totalBytes += approxBytes;
+      inlined.push(entry.cssText.replace(SRC_DECLARATION_RE, `src: url("${dataUri}")`));
+    }
+    return inlined.length > 0 ? inlined.join("\n") : null;
+  }
+
+  function stripExternal(clone) {
+    const images = clone.querySelectorAll("img");
+    for (let index = 0; index < images.length; index += 1) {
+      const src = images[index].getAttribute("src");
+      if (src && !src.startsWith("data:")) images[index].removeAttribute("src");
+    }
+
+    const elements = clone.querySelectorAll("*");
+    for (let index = 0; index < elements.length; index += 1) {
+      const style = elements[index].style.cssText;
+      if (style && style.includes("url(")) {
+        elements[index].style.cssText = style.replace(
+          /url\(["']?(?!data:)[^)"']*["']?\)/gi,
+          "none",
+        );
+      }
+    }
+  }
+
+  function emitScroll() {
+    scrollRaf = 0;
+    if (!scrollForwarding) return;
+    postToTrustedTop({
+      type: "INLINE_EDIT_SCROLL",
+      scrollX: window.scrollX,
+      scrollY: window.scrollY,
+      capabilities: PICK_CAPABILITIES,
+    });
+  }
+
+  window.addEventListener(
+    "scroll",
+    function () {
+      if (!scrollForwarding || scrollRaf) return;
+      scrollRaf = requestAnimationFrame(emitScroll);
+    },
+    { passive: true, capture: true },
+  );
+
+  async function handleCaptureRequest(event) {
+    const requestId = event.data.requestId;
+    const scrollX = window.scrollX;
+    const scrollY = window.scrollY;
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+
+    function postResult(dataUrl) {
+      postToTrustedTop({
+        type: "INLINE_EDIT_SCREENSHOT_RESULT",
+        requestId,
+        dataUrl,
+        scrollX,
+        scrollY,
+      });
+    }
+
+    try {
+      // Wait for any pending web fonts to resolve so both inline metrics and
+      // the @font-face inlining below see the same loaded faces.
+      if (document.fonts && document.fonts.ready) {
+        try {
+          await document.fonts.ready;
+        } catch (_error) {}
+      }
+
+      const clone = document.documentElement.cloneNode(true);
+      inlineAll(document.documentElement, clone);
+
+      const removedNodes = clone.querySelectorAll("script,link[rel=\"stylesheet\"],style");
+      for (let index = 0; index < removedNodes.length; index += 1) {
+        removedNodes[index].remove();
+      }
+
+      stripExternal(clone);
+
+      // Re-embed web fonts as data-URI @font-face rules so the SVG rasterizer
+      // can resolve them — external font URLs aren't fetched during
+      // foreignObject rendering, which would otherwise force a fallback face
+      // and change text metrics.
+      const inlinedFontCss = await buildInlinedFontCss();
+      if (inlinedFontCss) {
+        const styleEl = document.createElement("style");
+        styleEl.textContent = inlinedFontCss;
+        const head = clone.querySelector("head");
+        if (head) head.appendChild(styleEl);
+        else clone.insertBefore(styleEl, clone.firstChild);
+      }
+
+      const html = new XMLSerializer().serializeToString(clone);
+      const svg =
+        `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">` +
+        '<foreignObject width="100%" height="100%">' +
+        `<div xmlns="http://www.w3.org/1999/xhtml" style="width:${width}px;height:${height}px;overflow:hidden">` +
+        `<div style="position:relative;left:-${scrollX}px;top:-${scrollY}px">` +
+        html +
+        "</div></div></foreignObject></svg>";
+      const svgUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+      const image = new Image();
+      image.onload = function () {
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        canvas.getContext("2d").drawImage(image, 0, 0);
+        postResult(canvas.toDataURL("image/png"));
+      };
+      image.onerror = function () {
+        postResult(null);
+      };
+      image.src = svgUrl;
+    } catch (_error) {
+      postResult(null);
+    }
+  }
+
+  window.addEventListener("message", function (event) {
+    if (!event.data) return;
+    // Only accept messages from the direct parent frame. Blocks sibling /
+    // unrelated-window postMessage senders that could otherwise reach us.
+    if (event.source !== window.parent) return;
+
+    const trustedParentOrigin = getTrustedParentOrigin(event);
+    if (!trustedParentOrigin) return;
+    trustedTopOrigin = trustedParentOrigin;
+
+    if (event.data.type === "INLINE_EDIT_PICK") {
+      const element = resolvePickTarget(event.data.x, event.data.y);
+      postToTrustedTop({
+        type: "INLINE_EDIT_PICK_RESULT",
+        seq: event.data.seq,
+        target: element ? describePickTarget(element, event.data.fresh === true) : null,
+      });
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_START") {
+      scrollForwarding = true;
+      emitScroll();
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_STOP") {
+      scrollForwarding = false;
+      if (scrollRaf) cancelAnimationFrame(scrollRaf);
+      scrollRaf = 0;
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_BY") {
+      const { deltaX, deltaY, deltaMode } = event.data;
+      if (!scrollForwarding || !Number.isFinite(deltaX) || !Number.isFinite(deltaY)) return;
+      if (deltaMode !== 0 && deltaMode !== 1 && deltaMode !== 2) return;
+      const lineHeight =
+        parseFloat(getComputedStyle(document.documentElement).lineHeight) || DEFAULT_LINE_HEIGHT;
+      const scaleX = deltaMode === 1 ? lineHeight : deltaMode === 2 ? window.innerWidth : 1;
+      const scaleY = deltaMode === 1 ? lineHeight : deltaMode === 2 ? window.innerHeight : 1;
+      // The selection overlay receives the wheel event instead of this iframe.
+      // Instant scrolling preserves trackpad deltas even on smooth-scroll sites.
+      window.scrollBy({ left: deltaX * scaleX, top: deltaY * scaleY, behavior: "instant" });
+      emitScroll();
+      return;
+    }
+
+    if (event.data.type !== "INLINE_EDIT_CAPTURE_REQUEST") return;
+
+    handleCaptureRequest(event);
+  });
+})();
+
+
+</script></body>
+</html>
